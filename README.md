@@ -15,11 +15,19 @@ Retrieval-Augmented Generation project.
 
 ## Local infrastructure
 
-Copy `.env.example` to `.env` to customize ports and credentials.
+Copy `.env.example` to `.env`, then set unique values for `POSTGRES_PASSWORD`,
+`MINIO_ROOT_USER`, and `MINIO_ROOT_PASSWORD`. For example, generate them with
+`python -c "import secrets; print(secrets.token_hex(32))"`. `.env` is ignored by Git.
 
 ```bash
-docker compose up -d
+cp .env.example .env
+docker compose up --build -d
 ```
+
+The API reads its configuration through `pydantic-settings` from environment
+variables, including values loaded from `.env` during local development.
+Compose passes the same environment file to the API container and requires
+database and object-storage credentials rather than supplying defaults.
 
 Services:
 

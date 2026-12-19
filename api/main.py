@@ -1,7 +1,10 @@
 from fastapi import FastAPI
 
+from api.settings import get_settings
 
-app = FastAPI(title="RAG API")
+
+settings = get_settings()
+app = FastAPI(title=settings.app_name)
 
 
 @app.get("/health")
