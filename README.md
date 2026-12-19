@@ -27,6 +27,8 @@ Services:
 - Redis: `localhost:6379`
 - MinIO API: `http://localhost:9000`
 - MinIO console: `http://localhost:9001`
+- FastAPI: `http://localhost:8000`
+- Health endpoint: `http://localhost:8000/health`
 
 Check service health:
 

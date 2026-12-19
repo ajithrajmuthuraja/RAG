@@ -1,4 +1,17 @@
 services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
   postgres:
     image: pgvector/pgvector:pg17
     restart: unless-stopped
@@ -53,3 +66,4 @@ volumes:
   postgres_data:
   redis_data:
   minio_data:
+
