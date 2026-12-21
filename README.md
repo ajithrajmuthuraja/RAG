@@ -29,6 +29,17 @@ variables, including values loaded from `.env` during local development.
 Compose passes the same environment file to the API container and requires
 database and object-storage credentials rather than supplying defaults.
 
+## Database schema
+
+See [the database schema and ER diagram](docs/database-schema.md) and
+[`storage/schema.sql`](storage/schema.sql). Apply the schema to a running
+database with:
+
+```bash
+docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' \
+  < storage/schema.sql
+```
+
 Services:
 
 - PostgreSQL with pgvector: `localhost:5432`
