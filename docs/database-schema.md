@@ -62,8 +62,10 @@ erDiagram
 - A document is identified by its connector/source pair (`source_type`,
   `source_id`); its source URI and title can change.
 - A document has numbered immutable versions. Each version points to its
-  original object in MinIO by `storage_key`, and its SHA-256 digest prevents
-  duplicate content versions for the same document.
+  original object in MinIO by `storage_key` and records its SHA-256 digest.
+- Uploads are deduplicated against stored versions by content hash. The first
+  upload creates one queued ingestion job; an identical upload returns the
+  existing document/job without adding another object or job.
 - Chunks belong to one version, not directly to the document, so re-ingestion
   preserves the previous version's chunks.
 - A job belongs to a document and may point to the version it produced.
