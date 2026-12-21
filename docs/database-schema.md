@@ -16,6 +16,7 @@ erDiagram
         text source_id
         text source_uri
         text title
+        text status
         jsonb metadata
         timestamptz created_at
         timestamptz updated_at
@@ -60,7 +61,8 @@ erDiagram
 ## Relationship and storage notes
 
 - A document is identified by its connector/source pair (`source_type`,
-  `source_id`); its source URI and title can change.
+  `source_id`); its source URI and title can change. New uploads receive a
+  stable UUID and start in the `received` status.
 - A document has numbered immutable versions. Each version points to its
   original object in MinIO by `storage_key` and records its SHA-256 digest.
 - Uploads are deduplicated against stored versions by content hash. The first

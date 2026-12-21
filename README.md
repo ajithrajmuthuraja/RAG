@@ -37,7 +37,8 @@ extensions and size limit are configurable through
 `UPLOAD_ALLOWED_EXTENSIONS` and `UPLOAD_MAX_SIZE_MIB` in `.env`.
 
 Valid uploads are stored in the configured MinIO bucket and registered as a
-document and first version in PostgreSQL, with one queued ingestion job.
+document (status `received`) and first version in PostgreSQL, with one queued
+ingestion job.
 Uploads whose SHA-256 already exists return the existing document and job
 without storing another object or creating another job. Unsupported types and
 mismatched media types return `415`; files over the limit return `413`, with a

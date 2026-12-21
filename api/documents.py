@@ -3,7 +3,6 @@ import json
 import logging
 import uuid
 from io import BytesIO
-from typing import Literal
 
 from fastapi import APIRouter, File, HTTPException, Response, UploadFile, status
 from minio import Minio
@@ -32,7 +31,7 @@ class DocumentUploadResponse(BaseModel):
     job_id: uuid.UUID | None
     job_status: str | None
     duplicate: bool
-    status: Literal["stored", "duplicate"]
+    status: str
 
 
 def _remove_uncommitted_object(
@@ -80,8 +79,8 @@ def upload_document(
             existing = connection.execute(
                 text(
                     """
-                    SELECT document.id, document.title, version.size_bytes,
-                           version.media_type, job.id AS job_id,
+                    SELECT document.id, document.title, document.status,
+                           version.size_bytes, version.media_type, job.id AS job_id,
                            job.status AS job_status
                     FROM document_versions AS version
                     JOIN documents AS document
@@ -112,7 +111,7 @@ def upload_document(
                     job_id=existing["job_id"],
                     job_status=existing["job_status"],
                     duplicate=True,
-                    status="duplicate",
+                    status=existing["status"],
                 )
 
             try:
@@ -146,9 +145,9 @@ def upload_document(
                 text(
                     """
                     INSERT INTO documents
-                        (id, source_type, source_id, source_uri, title, metadata)
+                        (id, source_type, source_id, source_uri, title, status, metadata)
                     VALUES
-                        (:id, 'upload', :source_id, :source_uri, :title,
+                        (:id, 'upload', :source_id, :source_uri, :title, 'received',
                          CAST(:metadata AS jsonb))
                     """
                 ),
@@ -214,5 +213,5 @@ def upload_document(
         job_id=job_id,
         job_status="queued",
         duplicate=False,
-        status="stored",
+        status="received",
     )
