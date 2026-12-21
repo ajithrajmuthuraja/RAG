@@ -29,6 +29,22 @@ variables, including values loaded from `.env` during local development.
 Compose passes the same environment file to the API container and requires
 database and object-storage credentials rather than supplying defaults.
 
+## Document uploads
+
+`POST /documents` accepts a multipart `file` field. It allows PDF, TXT,
+Markdown, DOCX, HTML, and CSV files up to 10 MiB by default. The allowed
+extensions and size limit are configurable through
+`UPLOAD_ALLOWED_EXTENSIONS` and `UPLOAD_MAX_SIZE_MIB` in `.env`.
+
+Valid uploads are stored in the configured MinIO bucket and registered as a
+document and first version in PostgreSQL. Unsupported types and mismatched
+media types return `415`; files over the limit return `413`, with a JSON
+`detail` explaining the reason.
+
+```bash
+curl -F "file=@report.pdf" http://localhost:8000/documents
+```
+
 ## Database schema
 
 See [the database schema and ER diagram](docs/database-schema.md) and

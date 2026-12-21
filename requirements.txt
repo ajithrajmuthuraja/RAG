@@ -1,7 +1,9 @@
 alembic==1.15.2
 fastapi==0.115.12
+minio==7.2.15
 pgvector==0.4.0
 psycopg[binary]==3.3.10
 pydantic-settings==2.9.1
+python-multipart==0.0.20
 SQLAlchemy==2.0.40
 uvicorn[standard]==0.34.2
