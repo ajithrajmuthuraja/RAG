@@ -76,13 +76,13 @@ erDiagram
   and dimensions have not been selected. Choose and pin a model/dimension before
   adding a vector index.
 
-Apply the schema after the Compose database is up:
+The initial Alembic migration is the source of truth for this schema. Apply it
+after the Compose database is up:
 
 ```bash
-docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' \
-  < storage/schema.sql
+docker compose exec api alembic upgrade head
 ```
 
-Compose loads the database credentials into the PostgreSQL container, so this
-command does not need the shell to load `.env`. The SQL can be applied
-repeatedly.
+The migration creates the schema on a fresh database and records its revision
+in `alembic_version`. Re-running the command is safe; Alembic applies only
+revisions that have not yet been run.

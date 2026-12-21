@@ -32,12 +32,11 @@ database and object-storage credentials rather than supplying defaults.
 ## Database schema
 
 See [the database schema and ER diagram](docs/database-schema.md) and
-[`storage/schema.sql`](storage/schema.sql). Apply the schema to a running
-database with:
+the initial [Alembic migration](migrations/versions/0001_initial_schema.py).
+After starting the Compose services, create/update the schema with one command:
 
 ```bash
-docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' \
-  < storage/schema.sql
+docker compose exec api alembic upgrade head
 ```
 
 Services:
